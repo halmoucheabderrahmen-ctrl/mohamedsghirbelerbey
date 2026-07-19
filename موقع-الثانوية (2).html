@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثانوية محمد الصغير بلرباي - شرشال</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --maroon: #7B2D26;
+  --maroon-dark: #521F1A;
+  --maroon-light: #9A423A;
+  --cream: #F6EFE2;
+  --cream-deep: #EDE1CB;
+  --ink: #2B1B14;
+  --ink-soft: #5B4A3F;
+  --green: #2F7D5A;
+  --green-dark: #1F5C40;
+  --green-light: #E4F2EB;
+  --white: #FFFFFF;
+  --gold: #B8873F;
+  --shadow: 0 8px 24px rgba(82, 31, 26, 0.12);
+  --radius: 14px;
+}
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{ margin:0; font-family: 'Cairo', sans-serif; background: var(--cream); color: var(--ink); direction: rtl; text-align: right; min-height:100vh; }
+h1,h2,h3,h4{ font-family:'Amiri', serif; margin:0 0 8px; color: var(--maroon-dark); }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; border:none; }
+input, select, textarea{ font-family:inherit; }
+
+.topband{ background: var(--maroon); color: var(--white); padding: 6px 0; font-size: 13px; text-align:center; letter-spacing: .3px; border-bottom: 2px solid var(--gold); }
+header.main-header{ background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%); color:var(--white); padding: 18px 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; box-shadow: var(--shadow); position: sticky; top:0; z-index: 50; }
+.brand{ display:flex; align-items:center; gap:14px; }
+.seal{ width:56px; height:56px; border-radius:50%; background: radial-gradient(circle at 35% 30%, var(--gold), var(--maroon-dark) 70%); display:flex; align-items:center; justify-content:center; border: 2px solid var(--gold); flex-shrink:0; font-family:'Amiri',serif; font-weight:700; color:var(--cream); font-size:22px; overflow:hidden; }
+.seal img{ width:100%; height:100%; object-fit:cover; }
+.brand-text h1{ color:var(--white); font-size: 20px; margin:0; }
+.brand-text span{ display:block; font-size:12px; color: var(--cream-deep); opacity:.9; margin-top:2px; }
+nav.main-nav{ display:flex; gap:6px; flex-wrap:wrap; }
+nav.main-nav button.nav-link{ background: rgba(255,255,255,.08); color: var(--white); padding: 10px 18px; border-radius: 999px; font-weight:600; font-size:14px; transition: background .2s, transform .2s; border:1px solid rgba(255,255,255,.15); }
+nav.main-nav button.nav-link:hover{ background: var(--gold); color: var(--maroon-dark); transform: translateY(-1px); }
+nav.main-nav button.nav-link.active{ background: var(--gold); color: var(--maroon-dark); }
+
+main{ max-width: 1150px; margin: 0 auto; padding: 40px 24px 80px; }
+.view{ display:none; }
+.view.active{ display:block; }
+
+.hero{ text-align:center; margin-bottom: 44px; }
+.hero h2{ font-size: 30px; color: var(--maroon-dark); }
+.hero p{ color: var(--ink-soft); font-size:15px; }
+
+.icon-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.icon-card{ background: var(--white); border: 2px solid var(--green); border-radius: var(--radius); padding: 30px 22px; text-align:center; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; display:flex; flex-direction:column; align-items:center; gap:14px; }
+.icon-card:hover{ transform: translateY(-6px); box-shadow: 0 14px 30px rgba(47,125,90,.25); }
+.icon-circle{ width:74px; height:74px; border-radius:50%; background: var(--green-light); border: 2px solid var(--green); display:flex; align-items:center; justify-content:center; color: var(--green-dark); }
+.icon-circle svg{ width:36px; height:36px; stroke:var(--green-dark); }
+.icon-card h3{ color: var(--green-dark); font-size:18px; }
+.icon-card p{ color: var(--ink-soft); font-size:13px; margin:0; }
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding: 11px 22px; border-radius: 10px; font-weight:700; font-size:14px; transition: filter .2s, transform .2s; }
+.btn:hover{ filter:brightness(1.08); transform: translateY(-1px); }
+.btn-green{ background: var(--green); color:var(--white); }
+.btn-maroon{ background: var(--maroon); color:var(--white); }
+.btn-outline{ background:transparent; border:2px solid var(--maroon); color:var(--maroon); }
+.btn-gold{ background: var(--gold); color: var(--maroon-dark); }
+.btn-block{ width:100%; }
+.btn-sm{ padding:7px 14px; font-size:13px; border-radius:8px; }
+.btn-danger{ background:#B23A32; color:var(--white); }
+
+.modal-overlay{ position:fixed; inset:0; background: rgba(43,27,20,.55); display:none; align-items:center; justify-content:center; z-index: 200; padding: 20px; }
+.modal-overlay.open{ display:flex; }
+.modal-box{ background: var(--white); border-radius: var(--radius); max-width: 480px; width:100%; max-height: 88vh; overflow-y:auto; padding: 26px 26px 22px; box-shadow: 0 20px 50px rgba(0,0,0,.3); border-top: 6px solid var(--green); position:relative; }
+.modal-box.maroon-top{ border-top-color: var(--maroon); }
+.modal-box.wide{ max-width:620px; }
+.modal-close{ position:absolute; left: 16px; top:14px; background:transparent; font-size:22px; color: var(--ink-soft); line-height:1; }
+.modal-box h3{ margin-bottom:18px; font-size:20px; }
+
+.field{ margin-bottom:14px; }
+.field label{ display:block; font-size:13px; font-weight:600; margin-bottom:6px; color: var(--ink-soft); }
+.field input, .field select, .field textarea{ width:100%; padding: 10px 12px; border: 1.5px solid #DDD0BC; border-radius: 8px; font-size:14px; background: var(--cream); color: var(--ink); }
+.field input:focus, .field select:focus, .field textarea:focus{ outline: 2px solid var(--green); border-color: var(--green); }
+.field textarea{ resize: vertical; min-height:80px; }
+.field-row{ display:flex; gap:10px; }
+.field-row .field{ flex:1; }
+.radio-row{ display:flex; gap:18px; margin-top:6px; flex-wrap:wrap; }
+.radio-row label{ display:flex; align-items:center; gap:6px; font-weight:500; font-size:14px; color:var(--ink); }
+.radio-row input{ width:auto; }
+
+.msg{ font-size:13px; padding:10px 12px; border-radius:8px; margin-top:10px; display:none; }
+.msg.show{ display:block; }
+.msg.success{ background: var(--green-light); color: var(--green-dark); border:1px solid var(--green); }
+.msg.error{ background:#FBE7E5; color:#8C2C22; border:1px solid #E3897C; }
+
+.tabs{ display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+.tab-btn{ padding: 10px 18px; border-radius: 999px; background: var(--white); border:1.5px solid var(--maroon-light); color: var(--maroon); font-weight:600; font-size:13px; }
+.tab-btn.active{ background: var(--maroon); color:var(--white); }
+.tab-btn.green-tab.active{ background: var(--green); border-color:var(--green); }
+.panel{ display:none; }
+.panel.active{ display:block; }
+
+.card{ background: var(--white); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom:16px; }
+.sub-heading{ font-size:15px; color:var(--maroon-dark); margin:22px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--cream-deep); }
+
+table.data-table{ width:100%; border-collapse: collapse; background: var(--white); border-radius: 10px; overflow:hidden; font-size:13px; }
+table.data-table th, table.data-table td{ padding: 10px 12px; border-bottom: 1px solid #EEE3D0; text-align:right; }
+table.data-table th{ background: var(--cream-deep); color: var(--maroon-dark); font-weight:700; }
+table.data-table tr:hover td{ background: #FBF7EF; }
+
+.status-badge{ padding: 3px 10px; border-radius: 999px; font-size:11px; font-weight:700; }
+.status-pending{ background:#FCEFD8; color:#8A5A16; }
+.status-approved{ background: var(--green-light); color: var(--green-dark); }
+.status-rejected{ background:#FBE7E5; color:#8C2C22; }
+
+.toolbar{ display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+.empty-state{ text-align:center; padding: 40px 20px; color: var(--ink-soft); }
+
+.club-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:20px; }
+.club-card{ background:var(--white); border-radius:var(--radius); box-shadow: var(--shadow); overflow:hidden; border-top: 5px solid var(--maroon); }
+.club-card .club-head{ padding:16px 18px 10px; }
+.club-card .posts{ padding: 0 18px 18px; display:flex; flex-direction:column; gap:12px; }
+.post{ background: var(--cream); border-radius:10px; padding:12px; }
+.post img{ width:100%; border-radius:8px; margin-bottom:8px; display:block; }
+.post h4{ font-size:15px; margin-bottom:4px; }
+.post p{ font-size:13px; color:var(--ink-soft); margin:0; }
+.post .post-date{ font-size:11px; color:#9C8B7C; margin-top:6px; }
+
+.announce-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:18px; margin-top:14px; }
+.announce-card{ background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; border-top:5px solid var(--gold); }
+.announce-card img{ width:100%; height:150px; object-fit:cover; display:block; }
+.announce-card .body{ padding:14px 16px; }
+.announce-card h4{ font-size:16px; color:var(--maroon-dark); margin-bottom:6px; }
+.announce-card p{ font-size:13px; color:var(--ink-soft); margin:0; }
+.announce-card .adate{ font-size:11px; color:#9C8B7C; margin-top:8px; }
+
+.admin-club-row{ background:var(--white); border-radius:12px; padding:16px; margin-bottom:14px; box-shadow:var(--shadow); }
+.admin-club-row .head{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.thumb-preview{ width:70px; height:70px; border-radius:10px; object-fit:cover; border:1.5px solid #DDD0BC; margin-top:8px; display:none; }
+
+footer{ background: var(--maroon-dark); color: var(--cream-deep); text-align:center; padding: 22px; font-size:13px; }
+.login-box{ max-width:400px; margin: 60px auto; }
+
+@media (max-width: 640px){
+  header.main-header{ flex-direction:column; align-items:flex-start; }
+  nav.main-nav{ width:100%; justify-content:flex-start; }
+  .field-row{ flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<div class="topband">وزارة التربية الوطنية — الجمهورية الجزائرية الديمقراطية الشعبية</div>
+
+<header class="main-header">
+  <div class="brand">
+    <div class="seal" id="sealDisplay">م.ص</div>
+    <div class="brand-text">
+      <h1>ثانوية محمد الصغير بلرباي</h1>
+      <span>شرشال — ولاية تيبازة</span>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <button class="nav-link active" data-view="home">الرئيسية</button>
+    <button class="nav-link" data-view="clubs">الأندية</button>
+    <button class="nav-link" data-view="admin">دخول المسؤول</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= صفحة الرئيسية ================= -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <h2>فضاء التلميذ الرقمي</h2>
+    <p>اختر الخدمة التي تريدها من الأيقونات أدناه</p>
+  </div>
+
+  <div class="icon-grid">
+    <div class="icon-card">
+      <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M9 15l2 2 4-4"></path></svg></div>
+      <h3>طلب شهادة مدرسية</h3>
+      <p>اطلب شهادة مدرسية إلكترونيًا وستصل إلى إدارة الثانوية مباشرة</p>
+      <button class="btn btn-green btn-block" id="openCertBtn">اطلب الآن</button>
+    </div>
+
+    <div class="icon-card">
+      <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-1a7 7 0 0 1 7-7h1"></path><circle cx="17" cy="7" r="3"></circle><path d="M14.5 21v-1a5 5 0 0 1 7-4.6"></path></svg></div>
+      <h3>النوادي الثقافية</h3>
+      <p>أنشئ ناديًا جديدًا أو انضم إلى أحد الأندية المتاحة</p>
+      <button class="btn btn-green btn-block" id="openClubsHubBtn">فتح</button>
+    </div>
+
+    <div class="icon-card">
+      <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+      <h3>الانشغالات</h3>
+      <p>أرسل انشغالك مباشرة إلى إدارة الثانوية</p>
+      <button class="btn btn-green btn-block" id="openConcernBtn">اطلب الآن</button>
+    </div>
+
+    <div class="icon-card">
+      <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.17L4 17.17z"></path><path d="M8 9h8"></path><path d="M8 12h5"></path></svg></div>
+      <h3>مسؤولي الأقسام</h3>
+      <p>سجّل الدخول كمسؤول قسم أو أنشئ حسابًا جديدًا لإرسال انشغالات قسمك</p>
+      <button class="btn btn-green btn-block" id="openSectionConcernsBtn">فتح</button>
+    </div>
+  </div>
+
+  <div id="homeAnnounceSection" style="display:none;">
+    <h3 class="sub-heading">إعلانات الثانوية</h3>
+    <div class="announce-grid" id="announceGrid"></div>
+  </div>
+</section>
+
+<!-- ================= صفحة الأندية ================= -->
+<section class="view" id="view-clubs">
+  <div class="hero">
+    <h2>أندية الثانوية</h2>
+    <p>تابع منشورات وأنشطة الأندية المدرسية</p>
+  </div>
+
+  <div class="toolbar">
+    <div></div>
+    <button class="btn btn-maroon btn-sm" id="clubOwnerBtn">دخول مسؤول نادٍ</button>
+  </div>
+
+  <div class="card" id="ownerPanel" style="display:none;">
+    <div class="toolbar">
+      <h3 style="margin:0;">لوحة نادي: <span id="ownerClubName"></span></h3>
+      <button class="btn btn-outline btn-sm" id="logoutOwnerBtn">تسجيل الخروج</button>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="ownerPublishTab">نشر منشور جديد</button>
+      <button type="button" class="tab-btn" data-tab="ownerJoinTab">طلبات الانضمام</button>
+    </div>
+    <div class="panel active" id="ownerPublishTab">
+      <form id="formPublish">
+        <div class="field"><label>عنوان المنشور</label><input type="text" required id="pubTitle"></div>
+        <div class="field"><label>الوصف</label><textarea required id="pubDesc"></textarea></div>
+        <div class="field">
+          <label>صورة (اختياري)</label>
+          <div class="radio-row">
+            <label><input type="radio" name="pubImgMethod" value="url" checked> رابط URL</label>
+            <label><input type="radio" name="pubImgMethod" value="file"> رفع ملف</label>
+          </div>
+        </div>
+        <div class="field" id="pubImgUrlWrap"><input type="url" id="pubImageUrl" placeholder="https://..."></div>
+        <div class="field" id="pubImgFileWrap" style="display:none;"><input type="file" accept="image/*" id="pubImageFile"></div>
+        <button class="btn btn-maroon" type="submit">نشر</button>
+        <div class="msg" id="pubMsg"></div>
+      </form>
+    </div>
+    <div class="panel" id="ownerJoinTab"><div id="ownerJoinList"></div></div>
+  </div>
+
+  <div id="clubsList" class="club-grid"></div>
+</section>
+
+<!-- ================= صفحة المسؤول ================= -->
+<section class="view" id="view-admin">
+  <div class="login-box" id="adminGate">
+    <div class="card">
+      <h3 style="text-align:center;">تسجيل دخول المسؤول</h3>
+      <form id="formGateLogin">
+        <div class="field"><label>البريد الإلكتروني</label><input type="email" required id="gateEmail"></div>
+        <div class="field"><label>كلمة المرور</label><input type="password" required id="gatePassword"></div>
+        <button class="btn btn-maroon btn-block" type="submit">دخول</button>
+        <div class="msg" id="gateMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminMain" style="display:none;">
+    <div class="toolbar">
+      <h2 style="margin:0;">لوحة تحكم المسؤول</h2>
+      <button class="btn btn-outline btn-sm" id="logoutAdminBtn">تسجيل الخروج</button>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="tabCert">طلبات الشهادات</button>
+      <button type="button" class="tab-btn" data-tab="tabConcerns">الانشغالات</button>
+      <button type="button" class="tab-btn" data-tab="tabSectionAccounts">حسابات مسؤولي الأقسام</button>
+      <button type="button" class="tab-btn" data-tab="tabClubs">النوادي</button>
+      <button type="button" class="tab-btn" data-tab="tabAnnounce">الإعلانات</button>
+      <button type="button" class="tab-btn" data-tab="tabSettings">الإعدادات</button>
+    </div>
+
+    <!-- طلبات الشهادات -->
+    <div class="panel active" id="tabCert">
+      <div class="toolbar">
+        <h3 style="margin:0;">طلبات الشهادات المدرسية</h3>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-gold btn-sm" id="exportCertPdf">تحميل PDF</button>
+          <button class="btn btn-gold btn-sm" id="exportCertExcel">تحميل Excel</button>
+        </div>
+      </div>
+      <div id="certTableWrap"></div>
+    </div>
+
+    <!-- الانشغالات -->
+    <div class="panel" id="tabConcerns">
+      <div class="toolbar">
+        <h3 style="margin:0;">قائمة الانشغالات</h3>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-gold btn-sm" id="exportConcernsWord">تحميل Word</button>
+          <button class="btn btn-gold btn-sm" id="exportConcernsPdf">تحميل PDF</button>
+        </div>
+      </div>
+      <div id="concernsTableWrap"></div>
+
+      <h3 class="sub-heading">انشغالات مسؤولي الأقسام</h3>
+      <div class="toolbar">
+        <div></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-gold btn-sm" id="exportSectionConcernsWord">تحميل Word</button>
+          <button class="btn btn-gold btn-sm" id="exportSectionConcernsPdf">تحميل PDF</button>
+        </div>
+      </div>
+      <div id="sectionConcernsTableWrap"></div>
+    </div>
+
+    <!-- حسابات مسؤولي الأقسام -->
+    <div class="panel" id="tabSectionAccounts">
+      <h3 class="sub-heading" style="margin-top:0;">طلبات إنشاء حسابات مسؤولي الأقسام</h3>
+      <div id="sectionAccountsWrap"></div>
+      <h3 class="sub-heading">الحسابات المفعّلة (إدارة وحذف)</h3>
+      <div id="existingSectionAccountsWrap"></div>
+    </div>
+
+    <!-- النوادي -->
+    <div class="panel" id="tabClubs">
+      <h3 class="sub-heading" style="margin-top:0;">طلبات إنشاء الأندية بانتظار الموافقة</h3>
+      <div id="clubRequestsWrap"></div>
+      <h3 class="sub-heading">الأندية الحالية (إدارة وحذف)</h3>
+      <div id="existingClubsWrap"></div>
+    </div>
+
+    <!-- الإعلانات -->
+    <div class="panel" id="tabAnnounce">
+      <div class="card" style="max-width:520px;">
+        <h3>نشر إعلان جديد</h3>
+        <form id="formAnnounce">
+          <div class="field"><label>عنوان الإعلان</label><input type="text" required id="annTitle"></div>
+          <div class="field"><label>نص الإعلان</label><textarea required id="annText"></textarea></div>
+          <div class="field">
+            <label>صورة (اختياري)</label>
+            <div class="radio-row">
+              <label><input type="radio" name="annImgMethod" value="url" checked> رابط URL</label>
+              <label><input type="radio" name="annImgMethod" value="file"> رفع ملف</label>
+            </div>
+          </div>
+          <div class="field" id="annImgUrlWrap"><input type="url" id="annImageUrl" placeholder="https://..."></div>
+          <div class="field" id="annImgFileWrap" style="display:none;"><input type="file" accept="image/*" id="annImageFile"></div>
+          <button class="btn btn-maroon btn-block" type="submit">نشر الإعلان</button>
+          <div class="msg" id="annMsg"></div>
+        </form>
+      </div>
+      <h3 class="sub-heading">الإعلانات المنشورة</h3>
+      <div id="announceAdminWrap"></div>
+    </div>
+
+    <!-- الإعدادات -->
+    <div class="panel" id="tabSettings">
+      <div class="card" style="max-width:460px;">
+        <h3>تغيير بيانات دخول المسؤول</h3>
+        <form id="formSettings">
+          <div class="field"><label>البريد الإلكتروني الجديد</label><input type="email" required id="settingsEmail"></div>
+          <div class="field"><label>كلمة المرور الجديدة</label><input type="password" required id="settingsPassword" minlength="4"></div>
+          <button class="btn btn-maroon btn-block" type="submit">حفظ التغييرات</button>
+          <div class="msg" id="settingsMsg"></div>
+        </form>
+      </div>
+
+      <div class="card" style="max-width:460px;">
+        <h3>شعار الثانوية (الصورة أعلى الموقع)</h3>
+        <form id="formLogo">
+          <div class="field">
+            <label>طريقة إضافة الشعار</label>
+            <div class="radio-row">
+              <label><input type="radio" name="logoImgMethod" value="url" checked> رابط URL</label>
+              <label><input type="radio" name="logoImgMethod" value="file"> رفع ملف</label>
+            </div>
+          </div>
+          <div class="field" id="logoImgUrlWrap"><input type="url" id="logoImageUrl" placeholder="https://..."></div>
+          <div class="field" id="logoImgFileWrap" style="display:none;"><input type="file" accept="image/*" id="logoImageFile"></div>
+          <img id="logoPreview" class="thumb-preview" alt="معاينة الشعار">
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-maroon" type="submit">حفظ الشعار</button>
+            <button class="btn btn-outline" type="button" id="resetLogoBtn">إعادة الشعار الافتراضي</button>
+          </div>
+          <div class="msg" id="logoMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© <span id="yearNow"></span> ثانوية محمد الصغير بلرباي — شرشال. جميع الحقوق محفوظة.</footer>
+
+<!-- ============ Modal: طلب شهادة مدرسية ============ -->
+<div class="modal-overlay" id="modalCert">
+  <div class="modal-box">
+    <button class="modal-close" data-close="modalCert">×</button>
+    <h3>طلب شهادة مدرسية</h3>
+    <form id="formCert">
+      <div class="field-row">
+        <div class="field"><label>الاسم</label><input type="text" required id="certFirstName"></div>
+        <div class="field"><label>اللقب</label><input type="text" required id="certLastName"></div>
+      </div>
+      <div class="field"><label>تاريخ الميلاد</label><input type="date" required id="certDob"></div>
+      <div class="field"><label>رقم التعريف المدرسي (إن وجد)</label><input type="text" id="certStudentId" placeholder="اختياري"></div>
+      <div class="field">
+        <label>هل لا تزال تدرس في الثانوية حاليًا؟</label>
+        <div class="radio-row">
+          <label><input type="radio" name="certEnrolled" value="نعم" checked> نعم</label>
+          <label><input type="radio" name="certEnrolled" value="لا"> لا</label>
+        </div>
+      </div>
+      <button class="btn btn-green btn-block" type="submit">إرسال الطلب</button>
+      <div class="msg" id="certMsg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ Modal: النوادي الثقافية (إنشاء / انضمام) ============ -->
+<div class="modal-overlay" id="modalClubsHub">
+  <div class="modal-box wide">
+    <button class="modal-close" data-close="modalClubsHub">×</button>
+    <h3>النوادي الثقافية</h3>
+      <div class="tabs">
+      <button type="button" class="tab-btn green-tab active" data-tab="hubJoinTab">الانضمام إلى نادٍ</button>
+      <button type="button" class="tab-btn green-tab" data-tab="hubCreateTab">إنشاء نادٍ جديد</button>
+    </div>
+
+    <div class="panel active" id="hubJoinTab">
+      <form id="formJoinClub">
+        <div class="field-row">
+          <div class="field"><label>الاسم</label><input type="text" required id="jcFirstName"></div>
+          <div class="field"><label>اللقب</label><input type="text" required id="jcLastName"></div>
+        </div>
+        <div class="field"><label>السنة الدراسية</label><select required id="jcYear" class="year-select" data-track="jcTrack"></select></div>
+        <div class="field"><label>الشعبة</label><select required id="jcTrack"></select></div>
+        <div class="field"><label>اختر النادي الذي ترغب في الانضمام إليه</label><select required id="jcClub"></select></div>
+        <button class="btn btn-green btn-block" type="submit">إرسال طلب الانضمام</button>
+        <div class="msg" id="jcMsg"></div>
+      </form>
+    </div>
+
+    <div class="panel" id="hubCreateTab">
+      <form id="formCreateClub">
+        <div class="field-row">
+          <div class="field"><label>اسم التلميذ</label><input type="text" required id="ccFirstName"></div>
+          <div class="field"><label>اللقب</label><input type="text" required id="ccLastName"></div>
+        </div>
+        <div class="field"><label>تاريخ الميلاد</label><input type="date" required id="ccDob"></div>
+        <div class="field"><label>السنة الدراسية</label><select required id="ccYear" class="year-select" data-track="ccTrack"></select></div>
+        <div class="field"><label>الشعبة</label><select required id="ccTrack"></select></div>
+        <div class="field"><label>اسم النادي</label><input type="text" required id="ccClubName"></div>
+        <div class="field"><label>البريد الإلكتروني</label><input type="email" required id="ccEmail"></div>
+        <div class="field"><label>إنشاء كلمة مرور</label><input type="password" required id="ccPassword" minlength="4"></div>
+        <div class="field"><label>وصف النادي</label><textarea required id="ccDescription"></textarea></div>
+        <button class="btn btn-green btn-block" type="submit">إرسال طلب الإنشاء</button>
+        <div class="msg" id="ccMsg"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Modal: الانشغالات ============ -->
+<div class="modal-overlay" id="modalConcern">
+  <div class="modal-box">
+    <button class="modal-close" data-close="modalConcern">×</button>
+    <h3>إرسال انشغال</h3>
+    <form id="formConcern">
+      <div class="field">
+        <label>صفتك</label>
+        <select required id="conRole">
+          <option value="أستاذ">أستاذ</option>
+          <option value="طالب">طالب</option>
+          <option value="مراقب">مراقب</option>
+          <option value="ولي أمر">ولي أمر</option>
+          <option value="تلميذ">تلميذ</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>الاسم</label><input type="text" required id="conFirstName"></div>
+        <div class="field"><label>اللقب</label><input type="text" required id="conLastName"></div>
+      </div>
+      <div class="field" id="conStudentNameWrap" style="display:none;">
+        <label>اسم التلميذ (ابنك/ابنتك)</label>
+        <input type="text" id="conStudentName">
+      </div>
+      <div class="field"><label>نص الانشغال</label><textarea required id="conText"></textarea></div>
+      <button class="btn btn-green btn-block" type="submit">إرسال</button>
+      <div class="msg" id="conMsg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ Modal: انشغالات الطلاب (مسؤول القسم) ============ -->
+<div class="modal-overlay" id="modalSectionConcerns">
+  <div class="modal-box">
+    <button class="modal-close" data-close="modalSectionConcerns">×</button>
+    <h3>انشغالات الطلاب</h3>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="scLoginTab">الدخول إلى حسابي</button>
+      <button type="button" class="tab-btn" data-tab="scSignupTab">إنشاء حساب</button>
+    </div>
+
+    <div class="panel active" id="scLoginTab">
+      <form id="formSectionLogin">
+        <div class="field">
+          <label>اسم المستخدم (البريد الإلكتروني لمسؤول القسم)</label>
+          <input type="email" required id="scEmail">
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input type="password" required id="scPassword">
+        </div>
+        <button class="btn btn-green btn-block" type="submit">دخول</button>
+        <div class="msg" id="scLoginMsg"></div>
+      </form>
+
+      <form id="formSectionSend" style="display:none; margin-top:18px; padding-top:16px; border-top:1px solid #EEE3D0;">
+        <div class="field"><label>عنوان الانشغال</label><input type="text" required id="scTitle"></div>
+        <div class="field"><label>نص الانشغال</label><textarea required id="scText"></textarea></div>
+        <button class="btn btn-maroon btn-block" type="submit">إرسال الانشغال</button>
+        <div class="msg" id="scSendMsg"></div>
+      </form>
+    </div>
+
+    <div class="panel" id="scSignupTab">
+      <form id="formSectionSignup">
+        <div class="field-row">
+          <div class="field"><label>الاسم</label><input type="text" required id="ssuFirstName"></div>
+          <div class="field"><label>اللقب</label><input type="text" required id="ssuLastName"></div>
+        </div>
+        <div class="field"><label>تاريخ الميلاد</label><input type="date" required id="ssuDob"></div>
+        <div class="field"><label>القسم</label><input type="text" required id="ssuClass" placeholder="مثال: 3 علوم تجريبية 2"></div>
+        <div class="field"><label>البريد الإلكتروني</label><input type="email" required id="ssuEmail"></div>
+        <div class="field"><label>إنشاء كلمة مرور</label><input type="password" required id="ssuPassword" minlength="4"></div>
+        <button class="btn btn-green btn-block" type="submit">إرسال طلب إنشاء الحساب</button>
+        <div class="msg" id="ssuMsg"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Modal: دخول مسؤول نادٍ ============ -->
+<div class="modal-overlay" id="modalClubLogin">
+  <div class="modal-box maroon-top">
+    <button class="modal-close" data-close="modalClubLogin">×</button>
+    <h3>دخول مسؤول النادي</h3>
+    <form id="formClubLogin">
+      <div class="field"><label>البريد الإلكتروني</label><input type="email" required id="clubOwnerEmail"></div>
+      <div class="field"><label>كلمة المرور</label><input type="password" required id="clubOwnerPassword"></div>
+      <button class="btn btn-maroon btn-block" type="submit">دخول</button>
+      <div class="msg" id="clubLoginMsg"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   طبقة البيانات (localStorage)
+   ========================================================= */
+const CONFIG = {
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwqOokXWiQ8AoR5buDWsPW6gwDHG4feHVUGSwkggKHm-pzD46J6JaQz8Qh0cNOxluBl/exec",
+  DEFAULT_ADMIN_EMAIL: "halmoucheabderrahmen@gmail.com",
+  DEFAULT_ADMIN_PASSWORD: "Abdouhl123",
+  SCHOOL_NAME_AR: "ثانوية محمد الصغير بلرباي",
+  SCHOOL_NAME_EN: "Mohamed Seghir Belarbey High School",
+  SCHOOL_LOCATION_EN: "Cherchell, Tipaza, Algeria",
+  MINISTRY_EN: "Ministry of National Education - People's Democratic Republic of Algeria"
+};
+
+const DB_KEYS = {
+  ADMIN: "school_admin_credentials",
+  CERT_REQUESTS: "school_cert_requests",
+  CLUB_REQUESTS: "school_club_creation_requests",
+  CLUBS: "school_clubs",
+  CONCERNS: "school_concerns_v2",
+  SECTION_ACCOUNT_REQUESTS: "school_section_account_requests",
+  SECTION_ACCOUNTS: "school_section_accounts",
+  SECTION_CONCERNS: "school_section_concerns",
+  ANNOUNCEMENTS: "school_announcements",
+  LOGO: "school_logo"
+};
+
+function dbGet(key, fallback){
+  try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : (fallback !== undefined ? fallback : []); }
+  catch(e){ return fallback !== undefined ? fallback : []; }
+}
+function dbSet(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function nowStr(){ return new Date().toLocaleString('ar-DZ'); }
+
+function ensureAdminSeed(){
+  const admin = dbGet(DB_KEYS.ADMIN, null);
+  if(!admin){ dbSet(DB_KEYS.ADMIN, { email: CONFIG.DEFAULT_ADMIN_EMAIL, password: CONFIG.DEFAULT_ADMIN_PASSWORD }); }
+}
+ensureAdminSeed();
+
+function notifyBackend(type, payload){
+  if(!CONFIG.APPS_SCRIPT_URL) return Promise.resolve({sent:false, reason:"no-url"});
+  return fetch(CONFIG.APPS_SCRIPT_URL, {
+    method: "POST", headers: {"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify({type, payload, date: nowStr()})
+  }).then(()=>({sent:true})).catch(()=>({sent:false, reason:"network"}));
+}
+
+/* ---- طلبات الشهادات ---- */
+function addCertRequest(data){
+  const list = dbGet(DB_KEYS.CERT_REQUESTS);
+  const item = {id: uid(), ...data, date: nowStr()};
+  list.unshift(item); dbSet(DB_KEYS.CERT_REQUESTS, list);
+  notifyBackend("cert_request", item);
+  return item;
+}
+
+/* ---- طلبات إنشاء نادٍ ---- */
+function addClubCreationRequest(data){
+  const list = dbGet(DB_KEYS.CLUB_REQUESTS);
+  const item = {id: uid(), ...data, status:"pending", date: nowStr()};
+  list.unshift(item); dbSet(DB_KEYS.CLUB_REQUESTS, list);
+  notifyBackend("club_creation_request", {...item, password: "••••••"});
+  return item;
+}
+function approveClubRequest(id){
+  const list = dbGet(DB_KEYS.CLUB_REQUESTS);
+  const idx = list.findIndex(r=>r.id===id);
+  if(idx===-1) return;
+  list[idx].status = "approved"; dbSet(DB_KEYS.CLUB_REQUESTS, list);
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  clubs.unshift({ id: uid(), name: list[idx].clubName, ownerEmail: list[idx].email, password: list[idx].password,
+    ownerName: list[idx].firstName + " " + list[idx].lastName, description: list[idx].description, posts: [], joinRequests: [] });
+  dbSet(DB_KEYS.CLUBS, clubs);
+}
+function rejectClubRequest(id){
+  const list = dbGet(DB_KEYS.CLUB_REQUESTS);
+  const idx = list.findIndex(r=>r.id===id);
+  if(idx===-1) return;
+  list[idx].status = "rejected"; dbSet(DB_KEYS.CLUB_REQUESTS, list);
+}
+function deleteClub(clubId){
+  let clubs = dbGet(DB_KEYS.CLUBS);
+  clubs = clubs.filter(c=>c.id!==clubId);
+  dbSet(DB_KEYS.CLUBS, clubs);
+}
+
+/* ---- الانضمام إلى نادٍ ---- */
+function addJoinRequest(clubId, data){
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  const club = clubs.find(c=>c.id===clubId);
+  if(!club) return null;
+  const item = {id: uid(), ...data, status:"pending", date: nowStr()};
+  club.joinRequests.unshift(item); dbSet(DB_KEYS.CLUBS, clubs);
+  notifyBackend("club_join_request", {club: club.name, ...item});
+  return item;
+}
+function setJoinRequestStatus(clubId, reqId, status){
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  const club = clubs.find(c=>c.id===clubId);
+  if(!club) return;
+  const req = club.joinRequests.find(r=>r.id===reqId);
+  if(req) req.status = status;
+  dbSet(DB_KEYS.CLUBS, clubs);
+}
+function deleteClubMember(clubId, reqId){
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  const club = clubs.find(c=>c.id===clubId);
+  if(!club) return;
+  club.joinRequests = club.joinRequests.filter(r=>r.id!==reqId);
+  dbSet(DB_KEYS.CLUBS, clubs);
+}
+function addClubPost(clubId, post){
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  const club = clubs.find(c=>c.id===clubId);
+  if(!club) return;
+  club.posts.unshift({id: uid(), date: nowStr(), ...post});
+  dbSet(DB_KEYS.CLUBS, clubs);
+}
+
+/* ---- الانشغالات (نظام مباشر بدون تسجيل دخول) ---- */
+function addConcern(data){
+  const list = dbGet(DB_KEYS.CONCERNS);
+  const item = {id: uid(), ...data, date: nowStr()};
+  list.unshift(item); dbSet(DB_KEYS.CONCERNS, list);
+  notifyBackend("concern", item);
+  return item;
+}
+
+/* ---- حسابات مسؤولي الأقسام (انشغالات الطلاب) ---- */
+function addSectionAccountRequest(data){
+  const list = dbGet(DB_KEYS.SECTION_ACCOUNT_REQUESTS);
+  const item = {id: uid(), ...data, status:"pending", date: nowStr()};
+  list.unshift(item); dbSet(DB_KEYS.SECTION_ACCOUNT_REQUESTS, list);
+  notifyBackend("section_account_request", {...item, password:"••••••"});
+  return item;
+}
+function approveSectionAccount(id){
+  const list = dbGet(DB_KEYS.SECTION_ACCOUNT_REQUESTS);
+  const idx = list.findIndex(r=>r.id===id);
+  if(idx===-1) return;
+  list[idx].status = "approved"; dbSet(DB_KEYS.SECTION_ACCOUNT_REQUESTS, list);
+  const accounts = dbGet(DB_KEYS.SECTION_ACCOUNTS);
+  accounts.push({ id: uid(), name: list[idx].firstName + " " + list[idx].lastName, className: list[idx].className,
+    email: list[idx].email, password: list[idx].password });
+  dbSet(DB_KEYS.SECTION_ACCOUNTS, accounts);
+}
+function rejectSectionAccount(id){
+  const list = dbGet(DB_KEYS.SECTION_ACCOUNT_REQUESTS);
+  const idx = list.findIndex(r=>r.id===id);
+  if(idx===-1) return;
+  list[idx].status = "rejected"; dbSet(DB_KEYS.SECTION_ACCOUNT_REQUESTS, list);
+}
+function deleteSectionAccount(id){
+  let accounts = dbGet(DB_KEYS.SECTION_ACCOUNTS);
+  accounts = accounts.filter(a=>a.id!==id);
+  dbSet(DB_KEYS.SECTION_ACCOUNTS, accounts);
+}
+function findSectionAccount(email, password){
+  const accounts = dbGet(DB_KEYS.SECTION_ACCOUNTS);
+  return accounts.find(a=>a.email===email && a.password===password) || null;
+}
+function addSectionConcern(sectionAdminName, title, text){
+  const list = dbGet(DB_KEYS.SECTION_CONCERNS);
+  const item = {id: uid(), sectionAdmin: sectionAdminName, title, text, date: nowStr()};
+  list.unshift(item); dbSet(DB_KEYS.SECTION_CONCERNS, list);
+  notifyBackend("section_concern", item);
+  return item;
+}
+
+/* ---- الإعلانات ---- */
+function addAnnouncement(data){
+  const list = dbGet(DB_KEYS.ANNOUNCEMENTS);
+  const item = {id: uid(), ...data, date: nowStr()};
+  list.unshift(item); dbSet(DB_KEYS.ANNOUNCEMENTS, list);
+  return item;
+}
+function deleteAnnouncement(id){
+  let list = dbGet(DB_KEYS.ANNOUNCEMENTS);
+  list = list.filter(a=>a.id!==id);
+  dbSet(DB_KEYS.ANNOUNCEMENTS, list);
+}
+
+/* ---- الشعار ---- */
+function getSchoolLogo(){ return localStorage.getItem(DB_KEYS.LOGO) || ""; }
+function setSchoolLogo(value){ localStorage.setItem(DB_KEYS.LOGO, value); }
+function clearSchoolLogo(){ localStorage.removeItem(DB_KEYS.LOGO); }
+
+/* ---- تسجيل دخول المسؤول ---- */
+function checkAdminLogin(email, password){
+  const admin = dbGet(DB_KEYS.ADMIN, null);
+  return admin && admin.email === email && admin.password === password;
+}
+function updateAdminCredentials(email, password){ dbSet(DB_KEYS.ADMIN, {email, password}); }
+function isAdminLoggedIn(){ return sessionStorage.getItem("school_admin_session") === "1"; }
+function setAdminLoggedIn(v){
+  if(v) sessionStorage.setItem("school_admin_session","1");
+  else sessionStorage.removeItem("school_admin_session");
+}
+function findClubByCredentials(email, password){
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  return clubs.find(c=>c.ownerEmail===email && c.password===password) || null;
+}
+
+/* =========================================================
+   أدوات مشتركة للواجهة
+   ========================================================= */
+document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(btn=> btn.addEventListener('click', ()=> closeModal(btn.dataset.close)));
+document.querySelectorAll('.modal-overlay').forEach(ov=> ov.addEventListener('click', (e)=>{ if(e.target===ov) ov.classList.remove('open'); }));
+function showMsg(id, text, type){
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'msg show ' + type;
+}
+
+/* أداة عامة لتبديل تبويبات داخل أي حاوية */
+function wireTabs(scopeSelector){
+  document.querySelectorAll(scopeSelector + ' .tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll(scopeSelector + ' .tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll(scopeSelector + ' .panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+}
+
+/* أداة عامة لتبديل طريقة إدخال الصورة (رابط / ملف) وإرجاع القيمة النهائية */
+function wireImageMethodToggle(radioName, urlWrapId, fileWrapId){
+  document.querySelectorAll(`input[name="${radioName}"]`).forEach(r=>{
+    r.addEventListener('change', ()=>{
+      const isUrl = document.querySelector(`input[name="${radioName}"]:checked`).value === 'url';
+      document.getElementById(urlWrapId).style.display = isUrl ? 'block' : 'none';
+      document.getElementById(fileWrapId).style.display = isUrl ? 'none' : 'block';
+    });
+  });
+}
+function resolveImageValue(radioName, urlInputId, fileInputId, callback){
+  const method = document.querySelector(`input[name="${radioName}"]:checked`).value;
+  if(method === 'url'){
+    const val = document.getElementById(urlInputId).value.trim();
+    callback(val || null);
+  } else {
+    const file = document.getElementById(fileInputId).files[0];
+    if(file){
+      const reader = new FileReader();
+      reader.onload = ()=> callback(reader.result);
+      reader.readAsDataURL(file);
+    } else { callback(null); }
+  }
+}
+wireImageMethodToggle('pubImgMethod','pubImgUrlWrap','pubImgFileWrap');
+wireImageMethodToggle('annImgMethod','annImgUrlWrap','annImgFileWrap');
+wireImageMethodToggle('logoImgMethod','logoImgUrlWrap','logoImgFileWrap');
+
+/* ============ التنقل بين الواجهات ============ */
+document.querySelectorAll('nav.main-nav .nav-link').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav.main-nav .nav-link').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('main .view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-' + btn.dataset.view).classList.add('active');
+    if(btn.dataset.view === 'clubs') renderClubs();
+    if(btn.dataset.view === 'admin') refreshAdminGate();
+  });
+});
+
+/* ============ خيارات السنة الدراسية والشعبة ============ */
+const TRACKS_BY_YEAR = {
+  "الأولى ثانوي": ["جذع مشترك علمي", "جذع مشترك أدبي"],
+  "الثانية ثانوي": ["لغات أجنبية", "تسيير واقتصاد", "رياضيات", "تقني رياضي", "آداب وفلسفة"],
+  "الثالثة ثانوي": ["لغات أجنبية", "تسيير واقتصاد", "رياضيات", "تقني رياضي", "آداب وفلسفة"]
+};
+function fillYearSelects(){
+  document.querySelectorAll('.year-select').forEach(sel=>{
+    sel.innerHTML = Object.keys(TRACKS_BY_YEAR).map(y=>`<option value="${y}">${y}</option>`).join('');
+    const trackSel = document.getElementById(sel.dataset.track);
+    function refreshTracks(){
+      const opts = TRACKS_BY_YEAR[sel.value] || [];
+      trackSel.innerHTML = opts.map(t=>`<option value="${t}">${t}</option>`).join('');
+    }
+    refreshTracks();
+    sel.addEventListener('change', refreshTracks);
+  });
+}
+fillYearSelects();
+
+/* ============ الشعار في الرأس ============ */
+function renderSeal(){
+  const seal = document.getElementById('sealDisplay');
+  const logo = getSchoolLogo();
+  seal.innerHTML = logo ? `<img src="${logo}" alt="شعار الثانوية">` : 'م.ص';
+}
+renderSeal();
+
+/* ============ الإعلانات في الصفحة الرئيسية ============ */
+function renderHomeAnnouncements(){
+  const list = dbGet(DB_KEYS.ANNOUNCEMENTS);
+  const section = document.getElementById('homeAnnounceSection');
+  const grid = document.getElementById('announceGrid');
+  if(list.length === 0){ section.style.display = 'none'; return; }
+  section.style.display = 'block';
+  grid.innerHTML = list.map(a=>`
+    <div class="announce-card">
+      ${a.image ? `<img src="${a.image}" alt="">` : ''}
+      <div class="body">
+        <h4>${a.title}</h4>
+        <p>${a.text}</p>
+        <div class="adate">${a.date}</div>
+      </div>
+    </div>`).join('');
+}
+renderHomeAnnouncements();
+
+/* ============ الصفحة الرئيسية: فتح النوافذ ============ */
+document.getElementById('openCertBtn').addEventListener('click', ()=> openModal('modalCert'));
+document.getElementById('openConcernBtn').addEventListener('click', ()=> openModal('modalConcern'));
+document.getElementById('openSectionConcernsBtn').addEventListener('click', ()=> openModal('modalSectionConcerns'));
+wireTabs('#modalSectionConcerns');
+document.getElementById('openClubsHubBtn').addEventListener('click', ()=>{
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  const sel = document.getElementById('jcClub');
+  sel.innerHTML = clubs.length ? clubs.map(c=>`<option value="${c.id}">${c.name}</option>`).join('') : `<option value="">لا توجد أندية متاحة حاليًا</option>`;
+  openModal('modalClubsHub');
+});
+wireTabs('#modalClubsHub');
+
+document.getElementById('formCert').addEventListener('submit', function(e){
+  e.preventDefault();
+  addCertRequest({
+    firstName: document.getElementById('certFirstName').value.trim(),
+    lastName: document.getElementById('certLastName').value.trim(),
+    dob: document.getElementById('certDob').value,
+    studentId: document.getElementById('certStudentId').value.trim(),
+    stillEnrolled: document.querySelector('input[name="certEnrolled"]:checked').value
+  });
+  showMsg('certMsg', 'تم إرسال طلبك بنجاح، سيتم التواصل معك عند جهوزية الشهادة.', 'success');
+  this.reset();
+  setTimeout(()=> closeModal('modalCert'), 1600);
+});
+
+document.getElementById('formCreateClub').addEventListener('submit', function(e){
+  e.preventDefault();
+  addClubCreationRequest({
+    firstName: document.getElementById('ccFirstName').value.trim(),
+    lastName: document.getElementById('ccLastName').value.trim(),
+    dob: document.getElementById('ccDob').value,
+    year: document.getElementById('ccYear').value,
+    track: document.getElementById('ccTrack').value,
+    clubName: document.getElementById('ccClubName').value.trim(),
+    email: document.getElementById('ccEmail').value.trim(),
+    password: document.getElementById('ccPassword').value,
+    description: document.getElementById('ccDescription').value.trim()
+  });
+  showMsg('ccMsg', 'تم إرسال طلب إنشاء النادي، بانتظار موافقة إدارة الثانوية.', 'success');
+  this.reset();
+  setTimeout(()=> closeModal('modalClubsHub'), 1800);
+});
+
+document.getElementById('formJoinClub').addEventListener('submit', function(e){
+  e.preventDefault();
+  const clubId = document.getElementById('jcClub').value;
+  if(!clubId){ showMsg('jcMsg', 'لا يوجد نادٍ لاختياره حاليًا', 'error'); return; }
+  addJoinRequest(clubId, {
+    firstName: document.getElementById('jcFirstName').value.trim(),
+    lastName: document.getElementById('jcLastName').value.trim(),
+    year: document.getElementById('jcYear').value,
+    track: document.getElementById('jcTrack').value
+  });
+  showMsg('jcMsg', 'تم إرسال طلب انضمامك، بانتظار موافقة مسؤول النادي.', 'success');
+  this.reset();
+  setTimeout(()=> closeModal('modalClubsHub'), 1800);
+});
+
+/* ============ الانشغالات: نموذج مباشر ============ */
+document.getElementById('conRole').addEventListener('change', function(){
+  document.getElementById('conStudentNameWrap').style.display = (this.value === 'ولي أمر') ? 'block' : 'none';
+  document.getElementById('conStudentName').required = (this.value === 'ولي أمر');
+});
+document.getElementById('formConcern').addEventListener('submit', function(e){
+  e.preventDefault();
+  const role = document.getElementById('conRole').value;
+  addConcern({
+    role: role,
+    fullName: document.getElementById('conFirstName').value.trim() + ' ' + document.getElementById('conLastName').value.trim(),
+    studentName: role === 'ولي أمر' ? document.getElementById('conStudentName').value.trim() : '',
+    text: document.getElementById('conText').value.trim()
+  });
+  showMsg('conMsg', 'تم إرسال انشغالك إلى إدارة الثانوية.', 'success');
+  this.reset();
+  document.getElementById('conStudentNameWrap').style.display = 'none';
+  setTimeout(()=> closeModal('modalConcern'), 1600);
+});
+
+/* ============ انشغالات الطلاب: تسجيل الدخول وإرسال الانشغال (مسؤول القسم) ============ */
+let currentSectionAdmin = null;
+
+document.getElementById('formSectionLogin').addEventListener('submit', function(e){
+  e.preventDefault();
+  const account = findSectionAccount(document.getElementById('scEmail').value.trim(), document.getElementById('scPassword').value);
+  if(account){
+    currentSectionAdmin = account;
+    showMsg('scLoginMsg', 'تم تسجيل الدخول بنجاح، يمكنك الآن إرسال الانشغال.', 'success');
+    document.getElementById('formSectionSend').style.display = 'block';
+  } else {
+    showMsg('scLoginMsg', 'بيانات الدخول غير صحيحة أو الحساب لم يتم قبوله بعد.', 'error');
+  }
+});
+document.getElementById('formSectionSend').addEventListener('submit', function(e){
+  e.preventDefault();
+  addSectionConcern(currentSectionAdmin.name + ' — ' + currentSectionAdmin.className,
+    document.getElementById('scTitle').value.trim(), document.getElementById('scText').value.trim());
+  showMsg('scSendMsg', 'تم إرسال الانشغال إلى إدارة الثانوية.', 'success');
+  this.reset();
+});
+document.getElementById('formSectionSignup').addEventListener('submit', function(e){
+  e.preventDefault();
+  addSectionAccountRequest({
+    firstName: document.getElementById('ssuFirstName').value.trim(),
+    lastName: document.getElementById('ssuLastName').value.trim(),
+    dob: document.getElementById('ssuDob').value,
+    className: document.getElementById('ssuClass').value.trim(),
+    email: document.getElementById('ssuEmail').value.trim(),
+    password: document.getElementById('ssuPassword').value
+  });
+  showMsg('ssuMsg', 'تم إرسال طلب إنشاء الحساب، بانتظار موافقة إدارة الثانوية.', 'success');
+  this.reset();
+});
+
+/* ============ صفحة الأندية ============ */
+let ownerClubId = sessionStorage.getItem('school_club_owner_id') || null;
+
+function renderClubs(){
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  const wrap = document.getElementById('clubsList');
+  if(clubs.length === 0){
+    wrap.innerHTML = `<div class="empty-state">لا توجد أندية منشأة بعد. كن أول من ينشئ ناديًا من الصفحة الرئيسية!</div>`;
+    return;
+  }
+  wrap.innerHTML = clubs.map(club=>`
+    <div class="club-card">
+      <div class="club-head"><h3>${club.name}</h3><p style="font-size:13px;color:var(--ink-soft);margin:0;">${club.description}</p></div>
+      <div class="posts">
+        ${club.posts.length ? club.posts.map(p=>`
+          <div class="post">
+            ${p.image ? `<img src="${p.image}" alt="">` : ''}
+            <h4>${p.title}</h4><p>${p.desc}</p><div class="post-date">${p.date}</div>
+          </div>`).join('') : `<p style="font-size:13px;color:#9C8B7C;">لا توجد منشورات بعد</p>`}
+      </div>
+    </div>`).join('');
+  if(ownerClubId) renderOwnerPanel();
+}
+
+document.getElementById('clubOwnerBtn').addEventListener('click', ()=> openModal('modalClubLogin'));
+document.getElementById('formClubLogin').addEventListener('submit', function(e){
+  e.preventDefault();
+  const club = findClubByCredentials(document.getElementById('clubOwnerEmail').value.trim(), document.getElementById('clubOwnerPassword').value);
+  if(club){
+    ownerClubId = club.id;
+    sessionStorage.setItem('school_club_owner_id', club.id);
+    closeModal('modalClubLogin'); this.reset();
+    renderOwnerPanel();
+  } else {
+    showMsg('clubLoginMsg', 'البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+  }
+});
+document.getElementById('logoutOwnerBtn').addEventListener('click', ()=>{
+  ownerClubId = null;
+  sessionStorage.removeItem('school_club_owner_id');
+  document.getElementById('ownerPanel').style.display = 'none';
+});
+function renderOwnerPanel(){
+  if(!ownerClubId) return;
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  const club = clubs.find(c=>c.id===ownerClubId);
+  if(!club){ ownerClubId=null; sessionStorage.removeItem('school_club_owner_id'); return; }
+  document.getElementById('ownerPanel').style.display = 'block';
+  document.getElementById('ownerClubName').textContent = club.name;
+  renderJoinRequests(club);
+}
+function renderJoinRequests(club){
+  const wrap = document.getElementById('ownerJoinList');
+  if(club.joinRequests.length===0){ wrap.innerHTML = `<div class="empty-state">لا توجد طلبات انضمام بعد</div>`; return; }
+  const pending = club.joinRequests.filter(r=>r.status==='pending');
+  const others = club.joinRequests.filter(r=>r.status!=='pending');
+  function row(r){
+    return `<tr>
+      <td>${r.firstName} ${r.lastName}</td><td>${r.year}</td><td>${r.track}</td>
+      <td><span class="status-badge status-${r.status}">${r.status==='pending'?'قيد الانتظار':(r.status==='approved'?'مقبول':'مرفوض')}</span></td>
+      <td>${r.status==='pending' ? `
+        <button class="btn btn-green btn-sm" onclick="handleJoinDecision('${club.id}','${r.id}','approved')">قبول</button>
+        <button class="btn btn-danger btn-sm" onclick="handleJoinDecision('${club.id}','${r.id}','rejected')">رفض</button>` : '—'}</td>
+    </tr>`;
+  }
+  wrap.innerHTML = `<table class="data-table"><thead><tr><th>الاسم واللقب</th><th>السنة</th><th>الشعبة</th><th>الحالة</th><th>إجراء</th></tr></thead>
+    <tbody>${[...pending, ...others].map(row).join('')}</tbody></table>`;
+}
+function handleJoinDecision(clubId, reqId, status){ setJoinRequestStatus(clubId, reqId, status); renderOwnerPanel(); }
+
+wireTabs('#ownerPanel');
+
+document.getElementById('formPublish').addEventListener('submit', function(e){
+  e.preventDefault();
+  const title = document.getElementById('pubTitle').value.trim();
+  const desc = document.getElementById('pubDesc').value.trim();
+  resolveImageValue('pubImgMethod','pubImageUrl','pubImageFile', (imageValue)=>{
+    addClubPost(ownerClubId, {title, desc, image: imageValue});
+    showMsg('pubMsg', 'تم نشر المنشور بنجاح.', 'success');
+    document.getElementById('formPublish').reset();
+    document.getElementById('pubImgUrlWrap').style.display='block';
+    document.getElementById('pubImgFileWrap').style.display='none';
+    renderClubs();
+  });
+});
+
+/* ============ صفحة المسؤول ============ */
+function refreshAdminGate(){
+  if(isAdminLoggedIn()){
+    document.getElementById('adminGate').style.display = 'none';
+    document.getElementById('adminMain').style.display = 'block';
+    renderAdminAll();
+  } else {
+    document.getElementById('adminGate').style.display = 'block';
+    document.getElementById('adminMain').style.display = 'none';
+  }
+}
+document.getElementById('formGateLogin').addEventListener('submit', function(e){
+  e.preventDefault();
+  const email = document.getElementById('gateEmail').value.trim();
+  const password = document.getElementById('gatePassword').value;
+  if(checkAdminLogin(email, password)){ setAdminLoggedIn(true); refreshAdminGate(); }
+  else { showMsg('gateMsg', 'البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error'); }
+});
+document.getElementById('logoutAdminBtn').addEventListener('click', ()=>{
+  setAdminLoggedIn(false);
+  document.querySelector('nav.main-nav .nav-link[data-view="home"]').click();
+});
+
+wireTabs('#adminMain');
+
+function renderAdminAll(){
+  renderCertTable(); renderConcernsTable(); renderSectionConcernsTable();
+  renderSectionAccounts(); renderExistingSectionAccounts();
+  renderClubRequests(); renderExistingClubs();
+  renderAnnounceAdmin();
+  const admin = dbGet(DB_KEYS.ADMIN, {});
+  document.getElementById('settingsEmail').value = admin.email || '';
+  const logo = getSchoolLogo();
+  const preview = document.getElementById('logoPreview');
+  if(logo){ preview.src = logo; preview.style.display = 'block'; } else { preview.style.display = 'none'; }
+}
+
+/* ---- طلبات الشهادات: عرض وتصدير ---- */
+function renderCertTable(){
+  const list = dbGet(DB_KEYS.CERT_REQUESTS);
+  const wrap = document.getElementById('certTableWrap');
+  if(list.length === 0){ wrap.innerHTML = `<div class="empty-state">لا توجد طلبات شهادات حتى الآن</div>`; return; }
+  wrap.innerHTML = `<table class="data-table"><thead><tr><th>الاسم</th><th>اللقب</th><th>تاريخ الميلاد</th><th>رقم التعريف</th><th>لا يزال يدرس؟</th><th>تاريخ الطلب</th></tr></thead>
+    <tbody>${list.map(r=>`<tr><td>${r.firstName}</td><td>${r.lastName}</td><td>${r.dob}</td><td>${r.studentId || '—'}</td><td>${r.stillEnrolled}</td><td>${r.date}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function todayFileStamp(){
+  const d = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+
+document.getElementById('exportCertPdf').addEventListener('click', ()=>{
+  const list = dbGet(DB_KEYS.CERT_REQUESTS);
+  if(list.length===0){ alert('لا توجد بيانات للتصدير'); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const pageWidth = doc.internal.pageSize.getWidth();
+
+  doc.setFontSize(15);
+  doc.setFont(undefined, 'bold');
+  doc.text(CONFIG.SCHOOL_NAME_EN, pageWidth/2, 16, { align: 'center' });
+  doc.setFontSize(10);
+  doc.setFont(undefined, 'normal');
+  doc.text(CONFIG.MINISTRY_EN, pageWidth/2, 22, { align: 'center' });
+  doc.text(CONFIG.SCHOOL_LOCATION_EN, pageWidth/2, 27, { align: 'center' });
+  doc.setDrawColor(123,45,38);
+  doc.setLineWidth(0.6);
+  doc.line(14, 31, pageWidth-14, 31);
+
+  doc.setFontSize(13);
+  doc.setFont(undefined, 'bold');
+  doc.text('Certificate Requests Report', pageWidth/2, 39, { align: 'center' });
+  doc.setFontSize(9);
+  doc.setFont(undefined, 'normal');
+  doc.text('Generated: ' + new Date().toLocaleString('en-GB'), pageWidth/2, 45, { align: 'center' });
+  doc.text('Total requests: ' + list.length, pageWidth/2, 50, { align: 'center' });
+
+  doc.autoTable({
+    startY: 56,
+    theme: 'grid',
+    headStyles: { fillColor: [123,45,38], textColor: 255, halign: 'center' },
+    styles: { fontSize: 9, cellPadding: 3, halign: 'center' },
+    head: [['#','First Name','Last Name','Date of Birth','Student ID','Still Enrolled','Request Date']],
+    body: list.map((r,i)=>[i+1, r.firstName, r.lastName, r.dob, r.studentId||'-', r.stillEnrolled==='نعم'?'Yes':'No', r.date]),
+    didDrawPage: function(data){
+      const pageCount = doc.internal.getNumberOfPages();
+      doc.setFontSize(8);
+      doc.text('Mohamed Seghir Belarbi High School - Cherchell', 14, doc.internal.pageSize.getHeight()-8);
+      doc.text('Page ' + doc.internal.getCurrentPageInfo().pageNumber + ' / ' + pageCount, pageWidth-14, doc.internal.pageSize.getHeight()-8, { align: 'right' });
+    }
+  });
+
+  doc.save(`Certificate-Requests_Cherchell-HighSchool_${todayFileStamp()}.pdf`);
+});
+
+document.getElementById('exportCertExcel').addEventListener('click', ()=>{
+  const list = dbGet(DB_KEYS.CERT_REQUESTS);
+  if(list.length===0){ alert('لا توجد بيانات للتصدير'); return; }
+
+  const headerRows = [
+    ['ثانوية محمد الصغير بلرباي — شرشال'],
+    ['وزارة التربية الوطنية'],
+    ['تقرير طلبات الشهادات المدرسية'],
+    ['تاريخ الإصدار: ' + nowStr(), 'عدد الطلبات: ' + list.length],
+    []
+  ];
+  const tableHeader = ['الاسم', 'اللقب', 'تاريخ الميلاد', 'رقم التعريف', 'لا يزال يدرس', 'تاريخ الطلب'];
+  const tableRows = list.map(r=>[r.firstName, r.lastName, r.dob, r.studentId||'', r.stillEnrolled, r.date]);
+
+  const ws = XLSX.utils.aoa_to_sheet([...headerRows, tableHeader, ...tableRows]);
+  ws['!cols'] = [{wch:16},{wch:16},{wch:14},{wch:16},{wch:14},{wch:20}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'طلبات الشهادات');
+  XLSX.writeFile(wb, `طلبات-الشهادات_ثانوية-بلرباي_${todayFileStamp()}.xlsx`);
+});
+
+/* ---- الانشغالات: عرض وتصدير ---- */
+function renderConcernsTable(){
+  const list = dbGet(DB_KEYS.CONCERNS);
+  const wrap = document.getElementById('concernsTableWrap');
+  if(list.length === 0){ wrap.innerHTML = `<div class="empty-state">لا توجد انشغالات حتى الآن</div>`; return; }
+  wrap.innerHTML = `<table class="data-table"><thead><tr><th>الصفة</th><th>الاسم واللقب</th><th>اسم التلميذ</th><th>نص الانشغال</th><th>التاريخ</th></tr></thead>
+    <tbody>${list.map(c=>`<tr><td>${c.role}</td><td>${c.fullName}</td><td>${c.studentName || '—'}</td><td>${c.text}</td><td>${c.date}</td></tr>`).join('')}</tbody></table>`;
+}
+document.getElementById('exportConcernsPdf').addEventListener('click', ()=>{
+  const list = dbGet(DB_KEYS.CONCERNS);
+  if(list.length===0){ alert('لا توجد بيانات للتصدير'); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'mm', format:'a4' });
+  doc.setFontSize(14);
+  doc.text('Student Concerns - Cherchell High School', 14, 15);
+  doc.autoTable({ startY: 22, head: [['Role','Full Name','Student Name','Concern','Date']],
+    body: list.map(c=>[c.role, c.fullName, c.studentName||'-', c.text, c.date]) });
+  doc.save(`Concerns_Cherchell-HighSchool_${todayFileStamp()}.pdf`);
+});
+document.getElementById('exportConcernsWord').addEventListener('click', ()=>{
+  const list = dbGet(DB_KEYS.CONCERNS);
+  if(list.length===0){ alert('لا توجد بيانات للتصدير'); return; }
+  const rowsHtml = list.map(c=>`<tr><td>${c.role}</td><td>${c.fullName}</td><td>${c.studentName||'—'}</td><td>${c.text}</td><td>${c.date}</td></tr>`).join('');
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="utf-8"><title>الانشغالات</title></head>
+    <body dir="rtl" style="font-family:Arial;">
+      <h2>قائمة الانشغالات — ثانوية محمد الصغير بلرباي</h2>
+      <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:100%;">
+        <tr style="background:#eee;"><th>الصفة</th><th>الاسم واللقب</th><th>اسم التلميذ</th><th>نص الانشغال</th><th>التاريخ</th></tr>
+        ${rowsHtml}
+      </table>
+    </body></html>`;
+  const blob = new Blob(['\ufeff', html], {type: 'application/msword'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `الانشغالات_${todayFileStamp()}.doc`;
+  link.click();
+});
+
+/* ---- انشغالات مسؤولي الأقسام: عرض وتصدير ---- */
+function renderSectionConcernsTable(){
+  const list = dbGet(DB_KEYS.SECTION_CONCERNS);
+  const wrap = document.getElementById('sectionConcernsTableWrap');
+  if(list.length === 0){ wrap.innerHTML = `<div class="empty-state">لا توجد انشغالات من مسؤولي الأقسام حتى الآن</div>`; return; }
+  wrap.innerHTML = `<table class="data-table"><thead><tr><th>مسؤول القسم</th><th>العنوان</th><th>النص</th><th>التاريخ</th></tr></thead>
+    <tbody>${list.map(c=>`<tr><td>${c.sectionAdmin}</td><td>${c.title}</td><td>${c.text}</td><td>${c.date}</td></tr>`).join('')}</tbody></table>`;
+}
+document.getElementById('exportSectionConcernsPdf').addEventListener('click', ()=>{
+  const list = dbGet(DB_KEYS.SECTION_CONCERNS);
+  if(list.length===0){ alert('لا توجد بيانات للتصدير'); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'mm', format:'a4' });
+  doc.setFontSize(14);
+  doc.text('Section Admin Concerns - Cherchell High School', 14, 15);
+  doc.autoTable({ startY: 22, head: [['Section Admin','Title','Text','Date']],
+    body: list.map(c=>[c.sectionAdmin, c.title, c.text, c.date]) });
+  doc.save(`Section-Concerns_Cherchell-HighSchool_${todayFileStamp()}.pdf`);
+});
+document.getElementById('exportSectionConcernsWord').addEventListener('click', ()=>{
+  const list = dbGet(DB_KEYS.SECTION_CONCERNS);
+  if(list.length===0){ alert('لا توجد بيانات للتصدير'); return; }
+  const rowsHtml = list.map(c=>`<tr><td>${c.sectionAdmin}</td><td>${c.title}</td><td>${c.text}</td><td>${c.date}</td></tr>`).join('');
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="utf-8"><title>انشغالات مسؤولي الأقسام</title></head>
+    <body dir="rtl" style="font-family:Arial;">
+      <h2>انشغالات مسؤولي الأقسام — ثانوية محمد الصغير بلرباي</h2>
+      <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:100%;">
+        <tr style="background:#eee;"><th>مسؤول القسم</th><th>العنوان</th><th>النص</th><th>التاريخ</th></tr>
+        ${rowsHtml}
+      </table>
+    </body></html>`;
+  const blob = new Blob(['\ufeff', html], {type: 'application/msword'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `انشغالات-مسؤولي-الاقسام_${todayFileStamp()}.doc`;
+  link.click();
+});
+
+/* ---- حسابات مسؤولي الأقسام: موافقة ورفض وحذف ---- */
+function renderSectionAccounts(){
+  const list = dbGet(DB_KEYS.SECTION_ACCOUNT_REQUESTS).filter(r=>r.status==='pending');
+  const wrap = document.getElementById('sectionAccountsWrap');
+  if(list.length === 0){ wrap.innerHTML = `<div class="empty-state">لا توجد طلبات معلقة حاليًا</div>`; return; }
+  wrap.innerHTML = `<table class="data-table"><thead><tr><th>الاسم واللقب</th><th>القسم</th><th>البريد الإلكتروني</th><th>إجراء</th></tr></thead>
+    <tbody>${list.map(r=>`<tr><td>${r.firstName} ${r.lastName}</td><td>${r.className}</td><td>${r.email}</td>
+      <td>
+        <button class="btn btn-green btn-sm" onclick="decideSectionAccount('${r.id}','approve')">قبول</button>
+        <button class="btn btn-danger btn-sm" onclick="decideSectionAccount('${r.id}','reject')">رفض</button>
+      </td></tr>`).join('')}</tbody></table>`;
+}
+function decideSectionAccount(id, action){
+  if(action==='approve') approveSectionAccount(id); else rejectSectionAccount(id);
+  renderSectionAccounts(); renderExistingSectionAccounts();
+}
+function renderExistingSectionAccounts(){
+  const accounts = dbGet(DB_KEYS.SECTION_ACCOUNTS);
+  const wrap = document.getElementById('existingSectionAccountsWrap');
+  if(accounts.length === 0){ wrap.innerHTML = `<div class="empty-state">لا توجد حسابات مفعّلة حاليًا</div>`; return; }
+  wrap.innerHTML = `<table class="data-table"><thead><tr><th>الاسم واللقب</th><th>القسم</th><th>البريد الإلكتروني</th><th>إجراء</th></tr></thead>
+    <tbody>${accounts.map(a=>`<tr><td>${a.name}</td><td>${a.className}</td><td>${a.email}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="handleDeleteSectionAccount('${a.id}')">حذف الحساب</button></td></tr>`).join('')}</tbody></table>`;
+}
+function handleDeleteSectionAccount(id){
+  if(!confirm('هل تريد حذف هذا الحساب؟ لن يتمكن صاحبه من الدخول بعد الآن.')) return;
+  deleteSectionAccount(id);
+  renderExistingSectionAccounts();
+}
+
+/* ---- النوادي: طلبات الإنشاء ---- */
+function renderClubRequests(){
+  const list = dbGet(DB_KEYS.CLUB_REQUESTS).filter(r=>r.status==='pending');
+  const wrap = document.getElementById('clubRequestsWrap');
+  if(list.length === 0){ wrap.innerHTML = `<div class="empty-state">لا توجد طلبات إنشاء معلقة حاليًا</div>`; return; }
+  wrap.innerHTML = `<table class="data-table"><thead><tr><th>اسم النادي</th><th>صاحب الطلب</th><th>السنة/الشعبة</th><th>البريد</th><th>إجراء</th></tr></thead>
+    <tbody>${list.map(r=>`<tr><td>${r.clubName}</td><td>${r.firstName} ${r.lastName}</td><td>${r.year} / ${r.track}</td><td>${r.email}</td>
+      <td>
+        <button class="btn btn-green btn-sm" onclick="decideClubRequest('${r.id}','approve')">قبول</button>
+        <button class="btn btn-danger btn-sm" onclick="decideClubRequest('${r.id}','reject')">رفض</button>
+      </td></tr>`).join('')}</tbody></table>`;
+}
+function decideClubRequest(id, action){
+  if(action==='approve') approveClubRequest(id); else rejectClubRequest(id);
+  renderClubRequests(); renderExistingClubs();
+}
+
+/* ---- النوادي: إدارة الحالية (حذف نادٍ / حذف عضو) ---- */
+function renderExistingClubs(){
+  const clubs = dbGet(DB_KEYS.CLUBS);
+  const wrap = document.getElementById('existingClubsWrap');
+  if(clubs.length === 0){ wrap.innerHTML = `<div class="empty-state">لا توجد أندية حالية</div>`; return; }
+  wrap.innerHTML = clubs.map(club=>{
+    const members = club.joinRequests.filter(r=>r.status==='approved');
+    return `
+    <div class="admin-club-row">
+      <div class="head">
+        <div><strong>${club.name}</strong> — ${club.ownerEmail}<br><span style="font-size:12px;color:var(--ink-soft);">${club.description}</span></div>
+        <button class="btn btn-danger btn-sm" onclick="handleDeleteClub('${club.id}')">حذف النادي بالكامل</button>
+      </div>
+      ${members.length ? `
+        <table class="data-table" style="margin-top:10px;">
+          <thead><tr><th>العضو</th><th>السنة</th><th>الشعبة</th><th>إجراء</th></tr></thead>
+          <tbody>${members.map(m=>`<tr>
+            <td>${m.firstName} ${m.lastName}</td><td>${m.year}</td><td>${m.track}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="handleDeleteMember('${club.id}','${m.id}')">حذف العضوية</button></td>
+          </tr>`).join('')}</tbody>
+        </table>` : `<p style="font-size:13px;color:#9C8B7C;margin-top:10px;">لا يوجد أعضاء منضمون بعد</p>`}
+    </div>`;
+  }).join('');
+}
+function handleDeleteClub(clubId){
+  if(!confirm('هل أنت متأكد من حذف هذا النادي نهائيًا؟ سيتم حذف جميع منشوراته وأعضائه.')) return;
+  deleteClub(clubId);
+  renderExistingClubs(); renderClubs();
+}
+function handleDeleteMember(clubId, reqId){
+  if(!confirm('هل أنت متأكد من حذف عضوية هذا الشخص من النادي؟')) return;
+  deleteClubMember(clubId, reqId);
+  renderExistingClubs();
+}
+
+/* ---- الإعلانات: نشر وحذف ---- */
+document.getElementById('formAnnounce').addEventListener('submit', function(e){
+  e.preventDefault();
+  const title = document.getElementById('annTitle').value.trim();
+  const text = document.getElementById('annText').value.trim();
+  resolveImageValue('annImgMethod','annImageUrl','annImageFile', (imageValue)=>{
+    addAnnouncement({title, text, image: imageValue});
+    showMsg('annMsg', 'تم نشر الإعلان بنجاح.', 'success');
+    document.getElementById('formAnnounce').reset();
+    document.getElementById('annImgUrlWrap').style.display='block';
+    document.getElementById('annImgFileWrap').style.display='none';
+    renderAnnounceAdmin();
+    renderHomeAnnouncements();
+  });
+});
+function renderAnnounceAdmin(){
+  const list = dbGet(DB_KEYS.ANNOUNCEMENTS);
+  const wrap = document.getElementById('announceAdminWrap');
+  if(list.length === 0){ wrap.innerHTML = `<div class="empty-state">لا توجد إعلانات منشورة</div>`; return; }
+  wrap.innerHTML = `<div class="announce-grid">${list.map(a=>`
+    <div class="announce-card">
+      ${a.image ? `<img src="${a.image}" alt="">` : ''}
+      <div class="body">
+        <h4>${a.title}</h4><p>${a.text}</p><div class="adate">${a.date}</div>
+        <button class="btn btn-danger btn-sm" style="margin-top:10px;" onclick="handleDeleteAnnounce('${a.id}')">حذف الإعلان</button>
+      </div>
+    </div>`).join('')}</div>`;
+}
+function handleDeleteAnnounce(id){
+  if(!confirm('هل تريد حذف هذا الإعلان؟')) return;
+  deleteAnnouncement(id);
+  renderAnnounceAdmin(); renderHomeAnnouncements();
+}
+
+/* ---- الإعدادات: بيانات الدخول والشعار ---- */
+document.getElementById('formSettings').addEventListener('submit', function(e){
+  e.preventDefault();
+  updateAdminCredentials(document.getElementById('settingsEmail').value.trim(), document.getElementById('settingsPassword').value);
+  showMsg('settingsMsg', 'تم تحديث بيانات الدخول بنجاح.', 'success');
+  document.getElementById('settingsPassword').value = '';
+});
+
+document.getElementById('formLogo').addEventListener('submit', function(e){
+  e.preventDefault();
+  resolveImageValue('logoImgMethod','logoImageUrl','logoImageFile', (imageValue)=>{
+    if(!imageValue){ showMsg('logoMsg', 'الرجاء إدخال رابط أو اختيار ملف صورة', 'error'); return; }
+    setSchoolLogo(imageValue);
+    renderSeal();
+    showMsg('logoMsg', 'تم تحديث شعار الثانوية بنجاح.', 'success');
+  });
+});
+document.getElementById('resetLogoBtn').addEventListener('click', ()=>{
+  clearSchoolLogo();
+  renderSeal();
+  document.getElementById('logoPreview').style.display = 'none';
+  showMsg('logoMsg', 'تمت إعادة الشعار الافتراضي.', 'success');
+});
+
+/* تشغيل أولي */
+renderClubs();
+</script>
+</body>
+</html>
